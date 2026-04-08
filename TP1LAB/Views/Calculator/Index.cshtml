@@ -1,0 +1,67 @@
+@model TP1LAB.Models.CalculatorModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Калькулятор";
+}
+
+<h2>Калькулятор (sbyte, double)</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.ValidationSummary(false, "", new { @class = "validation-summary" })
+
+    <div>
+        @Html.LabelFor(m => m.Operand1, "Первый операнд (sbyte)")
+        @Html.TextBoxFor(m => m.Operand1, new { @class = "textBoxStyle" })
+        @Html.ValidationMessageFor(m => m.Operand1, "", new { @class = "error" })
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.Operand2, "Второй операнд (double)")
+        @Html.TextBoxFor(m => m.Operand2, new { @class = "textBoxStyle" })
+        @Html.ValidationMessageFor(m => m.Operand2, "", new { @class = "error" })
+    </div>
+
+    <div>
+        <label>Выберите операцию (вариант В - RadioButton):</label><br />
+        @Html.RadioButtonFor(m => m.Operation, "+", new { id = "opAdd" }) <label for="opAdd">Сложение (+)</label><br />
+        @Html.RadioButtonFor(m => m.Operation, "-", new { id = "opSub" }) <label for="opSub">Вычитание (-)</label><br />
+        @Html.RadioButtonFor(m => m.Operation, "*", new { id = "opMul" }) <label for="opMul">Умножение (*)</label><br />
+        @Html.RadioButtonFor(m => m.Operation, "/", new { id = "opDiv" }) <label for="opDiv">Деление (/)</label>
+    </div>
+
+    <div>
+        <input type="submit" name="calculatorAction" value="Вычислить" class="btn" />
+        <input type="submit" name="calculatorAction" value="Clear" class="btn" />
+    </div>
+
+    <div>
+        @{
+            if (ViewBag.Message != null)
+            {
+                if (ViewBag.Message == "Результат ещё не вычислен")
+                {
+                    <p><em>@ViewBag.Message</em></p>
+                }
+                else if (ViewBag.Message.Contains("Ура!"))
+                {
+                    <p style="color: green; font-weight: bold;">@ViewBag.Message</p>
+                }
+                else
+                {
+                    <p style="font-weight: bold;">@ViewBag.Message</p>
+                }
+            }
+        }
+    </div>
+
+    <div>
+        @Html.ActionLink("Посмотреть последний результат (из Cookie)", "ShowResult")
+    </div>
+    <div>
+        @Html.LabelFor(m => m.ConfirmOperand1, "Подтвердите Operand1")
+        @Html.TextBoxFor(m => m.ConfirmOperand1, new { @class = "textBoxStyle" })
+        @Html.ValidationMessageFor(m => m.ConfirmOperand1, "", new { @class = "error" })
+    </div>
+}

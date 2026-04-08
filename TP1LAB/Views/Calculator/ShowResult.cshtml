@@ -1,0 +1,27 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Результат операции из Cookie";
+}
+
+<h2>Последний вычисленный результат</h2>
+
+@{
+    HttpCookie cookie = Request.Cookies["CalcData"];
+    string expression = cookie != null ? cookie["Expression"] : "Нет данных. Сначала выполните вычисление.";
+
+    if (expression != "Нет данных. Сначала выполните вычисление.")
+    {
+        int equalIndex = expression.IndexOf('=');
+        if (equalIndex >= 0)
+        {
+            expression = expression.Remove(equalIndex, 1).Insert(equalIndex, " равно ");
+        }
+    }
+}
+
+<p style="font-size: 1.3em; font-weight: bold; background-color: #f0f0f0; padding: 10px;">
+    @expression
+</p>
+
+<br />
+@Html.ActionLink("← Вернуться к калькулятору", "Index")
